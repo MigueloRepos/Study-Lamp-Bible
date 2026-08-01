@@ -1,0 +1,6 @@
+{
+  "name": "Study Lamp",
+  "description": "An interactive study lamp and productivity focus timer application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

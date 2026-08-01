@@ -1,0 +1,169 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Lumen — Inductive Bible Study
+ * Design language: scholarly parchment, deep ink, gilded accents.
+ * Serif display (Fraunces) for scripture; humanist sans (Inter) for UI.
+ */
+
+@theme inline {
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-parchment: var(--parchment);
+  --color-ink: var(--ink);
+  --color-gold: var(--gold);
+  --color-scarlet: var(--scarlet);
+  --color-verdant: var(--verdant);
+  --color-sapphire: var(--sapphire);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Parchment palette */
+  --parchment: oklch(0.972 0.018 85);
+  --ink: oklch(0.22 0.02 60);
+  --gold: oklch(0.68 0.13 75);
+  --scarlet: oklch(0.52 0.16 25);
+  --verdant: oklch(0.5 0.08 155);
+  --sapphire: oklch(0.42 0.09 250);
+
+  --background: oklch(0.972 0.018 85);
+  --foreground: oklch(0.22 0.02 60);
+  --card: oklch(0.99 0.01 85);
+  --card-foreground: oklch(0.22 0.02 60);
+  --popover: oklch(0.99 0.01 85);
+  --popover-foreground: oklch(0.22 0.02 60);
+  --primary: oklch(0.32 0.04 55);
+  --primary-foreground: oklch(0.972 0.018 85);
+  --secondary: oklch(0.93 0.025 82);
+  --secondary-foreground: oklch(0.28 0.03 55);
+  --muted: oklch(0.94 0.02 82);
+  --muted-foreground: oklch(0.48 0.03 60);
+  --accent: oklch(0.68 0.13 75);
+  --accent-foreground: oklch(0.18 0.02 60);
+  --destructive: oklch(0.52 0.16 25);
+  --destructive-foreground: oklch(0.99 0.01 85);
+  --border: oklch(0.88 0.02 80);
+  --input: oklch(0.88 0.02 80);
+  --ring: oklch(0.68 0.13 75);
+
+  --sidebar: oklch(0.95 0.022 82);
+  --sidebar-foreground: oklch(0.22 0.02 60);
+  --sidebar-primary: oklch(0.32 0.04 55);
+  --sidebar-primary-foreground: oklch(0.972 0.018 85);
+  --sidebar-accent: oklch(0.9 0.03 80);
+  --sidebar-accent-foreground: oklch(0.22 0.02 60);
+  --sidebar-border: oklch(0.86 0.025 80);
+  --sidebar-ring: oklch(0.68 0.13 75);
+
+  --shadow-page: 0 1px 0 rgba(120, 90, 40, 0.05), 0 20px 40px -24px rgba(80, 50, 20, 0.18);
+  --gradient-parchment: radial-gradient(
+    ellipse at top,
+    oklch(0.985 0.02 85) 0%,
+    oklch(0.96 0.025 82) 60%,
+    oklch(0.93 0.03 78) 100%
+  );
+}
+
+.dark {
+  --background: oklch(0.18 0.015 60);
+  --foreground: oklch(0.94 0.015 85);
+  --card: oklch(0.22 0.02 60);
+  --card-foreground: oklch(0.94 0.015 85);
+  --popover: oklch(0.22 0.02 60);
+  --popover-foreground: oklch(0.94 0.015 85);
+  --primary: oklch(0.72 0.12 75);
+  --primary-foreground: oklch(0.18 0.02 60);
+  --secondary: oklch(0.28 0.02 60);
+  --secondary-foreground: oklch(0.94 0.015 85);
+  --muted: oklch(0.26 0.02 60);
+  --muted-foreground: oklch(0.7 0.02 75);
+  --accent: oklch(0.72 0.12 75);
+  --accent-foreground: oklch(0.18 0.02 60);
+  --border: oklch(0.32 0.02 60);
+  --input: oklch(0.32 0.02 60);
+  --ring: oklch(0.72 0.12 75);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    font-family: var(--font-sans);
+    background: var(--gradient-parchment);
+    color: var(--color-foreground);
+  }
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility scripture {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings:
+    "SOFT" 40,
+    "WONK" 0;
+  line-height: 1.75;
+  color: var(--color-ink);
+}
+
+@utility drop-cap {
+  &::first-letter {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    float: left;
+    font-size: 3.6rem;
+    line-height: 0.9;
+    padding: 0.35rem 0.6rem 0 0;
+    color: var(--color-gold);
+  }
+}
