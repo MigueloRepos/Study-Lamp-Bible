@@ -22,7 +22,7 @@ export function normalizeWord(raw: string): string {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[^a-zñ\s-]/gi, "")
+    .replace(/[^a-zñ0-9\s-]/gi, "")
     .trim();
 }
 
@@ -146,6 +146,23 @@ export function lookupStrong(data: StrongData, word: string): StrongResult[] {
     const ids = data.index[key];
     if (ids && ids.length) push(ids);
     if (results.length >= 12) break;
+  }
+  if (results.length === 0) {
+    const w = normalizeWord(word);
+    if (w.length >= 2) {
+      const isNum = /^\d+$/.test(w);
+      for (const key of Object.keys(data.index)) {
+        if (
+          key === w ||
+          (isNum && (key === "h" + w || key === "g" + w)) ||
+          key.startsWith(w) ||
+          (w.length >= 3 && key.includes(w))
+        ) {
+          push(data.index[key]);
+          if (results.length >= 12) break;
+        }
+      }
+    }
   }
   return results.slice(0, 12);
 }

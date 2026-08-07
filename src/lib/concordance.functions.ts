@@ -28,7 +28,7 @@ function getFallbackConcordance(
   bookName: string,
   chapter: number,
   isOT: boolean,
-  versesText: string
+  versesText: string,
 ): PassageConcordanceResponse {
   const language: "hebreo" | "griego" = isOT ? "hebreo" : "griego";
   const testament: "AT" | "NT" = isOT ? "AT" : "NT";
@@ -46,8 +46,7 @@ function getFallbackConcordance(
       language: "hebreo",
       definition:
         "Plural de majestad de Elóah (Dios); la Deidad suprema, Creador y Soberano del universo y de todas las cosas.",
-      usageInContext:
-        `En ${bookName} ${chapter}, Elohím resalta el poder y señorío soberano de Dios actuando de manera autoritativa sobre su creación y pacto.`,
+      usageInContext: `En ${bookName} ${chapter}, Elohím resalta el poder y señorío soberano de Dios actuando de manera autoritativa sobre su creación y pacto.`,
       crossReferences: ["Génesis 1:1", "Salmo 19:1", "Isaías 40:1", "Deuteronomio 6:4"],
     },
     {
@@ -161,8 +160,7 @@ function getFallbackConcordance(
       language: "griego",
       definition:
         "Favor inmerecido, benevolencia divina, don espiritual y el poder santificador de Dios operando en el creyente.",
-      usageInContext:
-        `En ${bookName} ${chapter}, járis subraya el regalo gratuito de Dios para la salvación y el ministerio cristiano.`,
+      usageInContext: `En ${bookName} ${chapter}, járis subraya el regalo gratuito de Dios para la salvación y el ministerio cristiano.`,
       crossReferences: ["Efesios 2:8", "Juan 1:14", "Romanos 5:2", "Hechos 20:32"],
     },
     {
@@ -268,7 +266,10 @@ function getFallbackConcordance(
   const baseList = isOT ? otCandidates : ntCandidates;
   // Pick items whose Spanish keyword appears in the passage text, or fallback to first 6 items
   const matched = baseList.filter((item) => {
-    const parts = item.spanishWord.toLowerCase().split(/[/,]/).map((x) => x.trim());
+    const parts = item.spanishWord
+      .toLowerCase()
+      .split(/[/,]/)
+      .map((x) => x.trim());
     return parts.some((p) => p.length > 2 && lowerText.includes(p));
   });
 
@@ -279,8 +280,7 @@ function getFallbackConcordance(
     chapter,
     testament,
     items: selectedItems,
-    summaryMessage:
-      `Concordancia analizada para ${bookName} ${chapter}. Se han identificado las raíces ${language}s más relevantes en la exégesis de este capítulo.`,
+    summaryMessage: `Concordancia analizada para ${bookName} ${chapter}. Se han identificado las raíces ${language}s más relevantes en la exégesis de este capítulo.`,
   };
 }
 
@@ -305,10 +305,10 @@ export const analyzePassageConcordance = createServerFn({ method: "POST" })
           z.object({
             verse: z.number(),
             text: z.string(),
-          })
+          }),
         ),
       })
-      .parse(data)
+      .parse(data),
   )
   .handler(async ({ data }): Promise<PassageConcordanceResponse> => {
     const { bookName, chapter, isOT, verses } = data;
@@ -316,9 +316,7 @@ export const analyzePassageConcordance = createServerFn({ method: "POST" })
     const languageStr = isOT ? "hebreo (Antiguo Testamento)" : "griego (Nuevo Testamento)";
     const strongPrefix = isOT ? "H" : "G";
 
-    const fullPassageText = verses
-      .map((v) => `[v. ${v.verse}] ${v.text}`)
-      .join("\n");
+    const fullPassageText = verses.map((v) => `[v. ${v.verse}] ${v.text}`).join("\n");
 
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
@@ -347,7 +345,7 @@ DEVUELVE ÚNICAMENTE un objeto JSON estrictamente válido, sin texto adicional n
       "strongCode": "${strongPrefix}1234",
       "language": "${isOT ? "hebreo" : "griego"}",
       "definition": "Definición lexicográfica original de Strong clara y completa",
-      "usageInContext: "Significado teológico y exegético de esta raíz dentro de ${bookName} ${chapter}",
+      "usageInContext": "Significado teológico y exegético de esta raíz dentro de ${bookName} ${chapter}",
       "crossReferences": ["Referencia bíblica 1", "Referencia bíblica 2", "Referencia bíblica 3"]
     }
   ]
@@ -356,9 +354,10 @@ DEVUELVE ÚNICAMENTE un objeto JSON estrictamente válido, sin texto adicional n
     try {
       const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.6-flash",
         contents: prompt,
         config: {
+          responseMimeType: "application/json",
           temperature: 0.2,
           maxOutputTokens: 2500,
         },

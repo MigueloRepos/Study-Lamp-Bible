@@ -15,6 +15,7 @@ import {
   Library,
   ListOrdered,
   Flame,
+  Languages,
 } from "lucide-react";
 
 import { fetchBooks, fetchChapter, OT_COUNT, type Book } from "../lib/bible";
@@ -23,6 +24,7 @@ import { cn } from "../lib/utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import { DictionarySheet } from "../components/dictionary-sheet";
 import { SermonBuilderModal } from "../components/sermon-builder-modal";
+import { PassageConcordanceModal } from "../components/passage-concordance-modal";
 import { normalizeWord } from "../lib/dictionary";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../components/ui/sheet";
 
@@ -56,6 +58,7 @@ function StudioPage() {
   const [dictWord, setDictWord] = useState<string | null>(null);
   const [mobileSheet, setMobileSheet] = useState<MobileSheet>(null);
   const [sermonModalOpen, setSermonModalOpen] = useState(false);
+  const [concordanceModalOpen, setConcordanceModalOpen] = useState(false);
 
   const handleWordLookup = (e: React.MouseEvent<HTMLElement>) => {
     const selection = window.getSelection?.()?.toString() ?? "";
@@ -137,6 +140,7 @@ function StudioPage() {
       notes={notes}
       update={update}
       onOpenSermonBuilder={() => setSermonModalOpen(true)}
+      onOpenConcordance={() => setConcordanceModalOpen(true)}
     />
   );
 
@@ -146,6 +150,7 @@ function StudioPage() {
         currentBook={currentBook}
         chapter={chapter}
         onOpenSermonBuilder={() => setSermonModalOpen(true)}
+        onOpenConcordance={() => setConcordanceModalOpen(true)}
       />
       <div className="mx-auto grid max-w-[1500px] grid-cols-1 gap-6 px-4 pb-28 pt-6 lg:grid-cols-[280px_minmax(0,1fr)_360px] lg:px-8 lg:pb-16">
         {/* Sidebar: books (desktop) */}
@@ -166,6 +171,14 @@ function StudioPage() {
                 </h2>
               </div>
               <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setConcordanceModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/40 bg-[color-mix(in_oklab,var(--accent)_15%,transparent)] px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent hover:text-white"
+                  title="Concordancia bíblica y diccionario Strong del pasaje"
+                >
+                  <Languages className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Concordancia</span> Strong
+                </button>
                 <button
                   onClick={() => setSermonModalOpen(true)}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-gold/40 bg-[color-mix(in_oklab,var(--gold)_15%,transparent)] px-3 py-1.5 text-xs font-semibold text-gold transition hover:bg-gold hover:text-white"
@@ -293,6 +306,11 @@ function StudioPage() {
             onClick={goNext}
           />
           <ThumbButton
+            label="Strong"
+            icon={<Languages className="h-5 w-5 text-accent" />}
+            onClick={() => setConcordanceModalOpen(true)}
+          />
+          <ThumbButton
             label="Sermón"
             icon={<Flame className="h-5 w-5 text-scarlet" />}
             onClick={() => setSermonModalOpen(true)}
@@ -359,6 +377,18 @@ function StudioPage() {
         onSaveToNotes={(summary) => {
           update({
             application: (notes.application ? notes.application + "\n\n" : "") + summary,
+          });
+        }}
+      />
+      <PassageConcordanceModal
+        open={concordanceModalOpen}
+        onOpenChange={setConcordanceModalOpen}
+        currentBook={currentBook}
+        chapter={chapter}
+        verses={chapterQuery.data ?? []}
+        onSaveToNotes={(noteText) => {
+          update({
+            observation: (notes.observation ? notes.observation + "\n\n" : "") + noteText,
           });
         }}
       />
@@ -474,10 +504,12 @@ function StudyPanel({
   notes,
   update,
   onOpenSermonBuilder,
+  onOpenConcordance,
 }: {
   notes: ReturnType<typeof useStudyNotes>["notes"];
   update: ReturnType<typeof useStudyNotes>["update"];
   onOpenSermonBuilder?: () => void;
+  onOpenConcordance?: () => void;
 }) {
   return (
     <div className="flex h-full flex-col rounded-2xl border border-border bg-card/80 p-5 shadow-[var(--shadow-page)] backdrop-blur">
@@ -486,16 +518,28 @@ function StudyPanel({
           <NotebookPen className="h-4 w-4 text-accent" />
           <h3 className="font-serif text-lg text-ink">Cuaderno inductivo</h3>
         </div>
-        {onOpenSermonBuilder && (
-          <button
-            onClick={onOpenSermonBuilder}
-            className="inline-flex items-center gap-1 rounded-lg bg-accent/15 px-2.5 py-1 text-[11px] font-medium text-accent transition hover:bg-accent hover:text-accent-foreground"
-            title="Abrir Taller Homilético de Sermones"
-          >
-            <Flame className="h-3.5 w-3.5 text-scarlet" />
-            <span>Sermones</span>
-          </button>
-        )}
+        <div className="flex items-center gap-1.5">
+          {onOpenConcordance && (
+            <button
+              onClick={onOpenConcordance}
+              className="inline-flex items-center gap-1 rounded-lg bg-secondary px-2.5 py-1 text-[11px] font-medium text-ink transition hover:bg-accent hover:text-white"
+              title="Abrir Concordancia Strong del Pasaje"
+            >
+              <Languages className="h-3.5 w-3.5 text-accent" />
+              <span>Concordancia</span>
+            </button>
+          )}
+          {onOpenSermonBuilder && (
+            <button
+              onClick={onOpenSermonBuilder}
+              className="inline-flex items-center gap-1 rounded-lg bg-accent/15 px-2.5 py-1 text-[11px] font-medium text-accent transition hover:bg-accent hover:text-accent-foreground"
+              title="Abrir Taller Homilético de Sermones"
+            >
+              <Flame className="h-3.5 w-3.5 text-scarlet" />
+              <span>Sermones</span>
+            </button>
+          )}
+        </div>
       </div>
       <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
         El método inductivo se apoya en tres pasos: <b>observar</b> el texto, <b>interpretar</b> su
@@ -603,10 +647,12 @@ function Header({
   currentBook,
   chapter,
   onOpenSermonBuilder,
+  onOpenConcordance,
 }: {
   currentBook?: Book;
   chapter: number;
   onOpenSermonBuilder?: () => void;
+  onOpenConcordance?: () => void;
 }) {
   return (
     <header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur">
@@ -623,6 +669,16 @@ function Header({
           </div>
         </div>
         <div className="flex items-center gap-2">
+          {onOpenConcordance && (
+            <button
+              onClick={onOpenConcordance}
+              className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-[color-mix(in_oklab,var(--accent)_15%,transparent)] px-3.5 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent hover:text-white"
+              title="Concordancia bíblica y diccionario Strong del pasaje"
+            >
+              <Languages className="h-3.5 w-3.5" />
+              <span>Concordancia</span>
+            </button>
+          )}
           {onOpenSermonBuilder && (
             <button
               onClick={onOpenSermonBuilder}

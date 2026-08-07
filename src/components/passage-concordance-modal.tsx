@@ -23,11 +23,7 @@ import {
   type PassageConcordanceItem,
   type PassageConcordanceResponse,
 } from "../lib/concordance.functions";
-import {
-  loadStrong,
-  lookupStrong,
-  type StrongResult,
-} from "../lib/dictionary";
+import { loadStrong, lookupStrong, type StrongResult } from "../lib/dictionary";
 import { OT_COUNT, type Book, type Verse } from "../lib/bible";
 
 type Props = {
@@ -48,7 +44,7 @@ export function PassageConcordanceModal({
   onSaveToNotes,
 }: Props) {
   const [activeTab, setActiveTab] = useState<"passage-strong" | "search-strong" | "guide">(
-    "passage-strong"
+    "passage-strong",
   );
   const [loadingPassage, setLoadingPassage] = useState(false);
   const [concordanceData, setConcordanceData] = useState<PassageConcordanceResponse | null>(null);
@@ -150,8 +146,7 @@ export function PassageConcordanceModal({
       item.originalWord.includes(filterQuery);
 
     const matchesVerse =
-      selectedVerseFilter === "ALL" ||
-      item.verseReferences.includes(selectedVerseFilter);
+      selectedVerseFilter === "ALL" || item.verseReferences.includes(selectedVerseFilter);
 
     return matchesQuery && matchesVerse;
   });
@@ -173,7 +168,9 @@ export function PassageConcordanceModal({
                 <p className="text-xs text-muted-foreground">
                   {currentBook?.name} — Capítulo {chapter}{" "}
                   <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-medium text-ink/80">
-                    {isOT ? "Antiguo Testamento • Hebreo / Arameo" : "Nuevo Testamento • Griego Koiné"}
+                    {isOT
+                      ? "Antiguo Testamento • Hebreo / Arameo"
+                      : "Nuevo Testamento • Griego Koiné"}
                   </span>
                 </p>
               </div>
@@ -208,9 +205,7 @@ export function PassageConcordanceModal({
         {/* Navigation Tabs */}
         <Tabs
           value={activeTab}
-          onValueChange={(v) =>
-            setActiveTab(v as "passage-strong" | "search-strong" | "guide")
-          }
+          onValueChange={(v) => setActiveTab(v as "passage-strong" | "search-strong" | "guide")}
           className="flex h-[calc(92vh-5rem)] flex-col"
         >
           <div className="border-b border-border/60 bg-secondary/30 px-6 pt-2">
@@ -254,7 +249,7 @@ export function PassageConcordanceModal({
                     "rounded-lg px-2.5 py-1 text-xs font-medium transition whitespace-nowrap",
                     selectedVerseFilter === "ALL"
                       ? "bg-accent text-accent-foreground"
-                      : "bg-secondary/70 text-ink/80 hover:bg-secondary"
+                      : "bg-secondary/70 text-ink/80 hover:bg-secondary",
                   )}
                 >
                   Todos los versículos
@@ -267,7 +262,7 @@ export function PassageConcordanceModal({
                       "rounded-lg px-2 py-1 text-xs font-medium transition",
                       selectedVerseFilter === v.verse
                         ? "bg-accent text-accent-foreground"
-                        : "bg-secondary/70 text-ink/80 hover:bg-secondary"
+                        : "bg-secondary/70 text-ink/80 hover:bg-secondary",
                     )}
                   >
                     v.{v.verse}
@@ -280,9 +275,12 @@ export function PassageConcordanceModal({
             {loadingPassage ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
                 <RefreshCw className="h-8 w-8 animate-spin text-accent mb-3" />
-                <p className="font-serif text-lg text-ink">Analizando raíces bíblicas y concordancia...</p>
+                <p className="font-serif text-lg text-ink">
+                  Analizando raíces bíblicas y concordancia...
+                </p>
                 <p className="text-xs text-muted-foreground max-w-sm mt-1">
-                  Estableciendo el significado lexicográfico en {isOT ? "hebreo" : "griego koiné"} para las palabras clave del pasaje.
+                  Estableciendo el significado lexicográfico en {isOT ? "hebreo" : "griego koiné"}{" "}
+                  para las palabras clave del pasaje.
                 </p>
               </div>
             ) : filteredItems.length === 0 ? (
@@ -322,14 +320,12 @@ export function PassageConcordanceModal({
                                   "inline-flex items-center rounded-md px-2 py-0.5 font-mono font-semibold",
                                   item.language === "hebreo"
                                     ? "bg-gold/20 text-gold"
-                                    : "bg-accent/20 text-accent"
+                                    : "bg-accent/20 text-accent",
                                 )}
                               >
                                 {item.strongCode}
                               </span>
-                              <span className="font-semibold text-ink">
-                                {item.transliteration}
-                              </span>
+                              <span className="font-semibold text-ink">{item.transliteration}</span>
                               <span
                                 className="text-base text-muted-foreground font-normal"
                                 title="Palabra en grafía original"
@@ -354,9 +350,7 @@ export function PassageConcordanceModal({
 
                         {/* Lexicographic Definition */}
                         <div className="mt-3 rounded-xl bg-secondary/40 p-3 text-xs leading-relaxed text-ink/90">
-                          <span className="font-semibold text-accent mr-1">
-                            Definición Strong:
-                          </span>
+                          <span className="font-semibold text-accent mr-1">Definición Strong:</span>
                           {item.definition}
                         </div>
 
@@ -410,7 +404,7 @@ export function PassageConcordanceModal({
                               "inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition",
                               noteAddedId === item.id
                                 ? "bg-green-600 text-white"
-                                : "bg-accent/15 text-accent hover:bg-accent hover:text-white"
+                                : "bg-accent/15 text-accent hover:bg-accent hover:text-white",
                             )}
                           >
                             {noteAddedId === item.id ? (
@@ -442,7 +436,8 @@ export function PassageConcordanceModal({
                   Buscador Exhaustivo del Diccionario Strong
                 </h3>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Busca por palabra en castellano o por número Strong (ej. H157 aháb, G26 agápe, H430 elohím)
+                  Busca por palabra en castellano o por número Strong (ej. H157 aháb, G26 agápe,
+                  H430 elohím)
                 </p>
               </div>
 
@@ -513,7 +508,10 @@ export function PassageConcordanceModal({
                   ¿Cómo usar la Concordancia Hebrea y Griega en tu estudio?
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                  El sistema numérico único del Dr. James Strong actúa como puente entre el español de Reina-Valera 1960 y las palabras originales en las que fue inspirada la Sagrada Escritura (hebreo y arameo para el Antiguo Testamento, griego koiné para el Nuevo Testamento).
+                  El sistema numérico único del Dr. James Strong actúa como puente entre el español
+                  de Reina-Valera 1960 y las palabras originales en las que fue inspirada la Sagrada
+                  Escritura (hebreo y arameo para el Antiguo Testamento, griego koiné para el Nuevo
+                  Testamento).
                 </p>
 
                 <div className="mt-5 space-y-4">
@@ -522,7 +520,10 @@ export function PassageConcordanceModal({
                       1. El abanico de significados
                     </h4>
                     <p className="mt-1 text-xs leading-relaxed text-ink/90">
-                      Una misma palabra hebrea o griega puede traducirse de varias formas en castellano según el contexto. Estudiar los diferentes matices de una palabra original te permite captar con precisión la riqueza exegética de cada versículo.
+                      Una misma palabra hebrea o griega puede traducirse de varias formas en
+                      castellano según el contexto. Estudiar los diferentes matices de una palabra
+                      original te permite captar con precisión la riqueza exegética de cada
+                      versículo.
                     </p>
                   </div>
 
@@ -531,7 +532,9 @@ export function PassageConcordanceModal({
                       2. El método inductivo y concordancia
                     </h4>
                     <p className="mt-1 text-xs leading-relaxed text-ink/90">
-                      Observa dónde más el autor bíblico utiliza el mismo término Strong (referencias cruzadas) para dejar que la misma Escritura interprete y profundice el pasaje que estás meditando.
+                      Observa dónde más el autor bíblico utiliza el mismo término Strong
+                      (referencias cruzadas) para dejar que la misma Escritura interprete y
+                      profundice el pasaje que estás meditando.
                     </p>
                   </div>
 
@@ -540,7 +543,9 @@ export function PassageConcordanceModal({
                       3. Números Strong (H y G)
                     </h4>
                     <p className="mt-1 text-xs leading-relaxed text-ink/90">
-                      Los números que inician con <b>H</b> corresponden a las 8,674 raíces hebreas del Antiguo Testamento, mientras que los iniciados con <b>G</b> remiten a los vocablos griegos del Nuevo Testamento.
+                      Los números que inician con <b>H</b> corresponden a las 8,674 raíces hebreas
+                      del Antiguo Testamento, mientras que los iniciados con <b>G</b> remiten a los
+                      vocablos griegos del Nuevo Testamento.
                     </p>
                   </div>
                 </div>
